@@ -63,4 +63,4 @@ app.post("/stop-live", (req, res) => {
   res.json({ status: "stopped" });
 });
 
-app.listen(process.env.PORT || 3000, () => console.log("24/7 Live Server running"));
+app.listen(process.env.PORT || 3000, "0.0.0.0", () => console.log("24/7 Live Server running"));
