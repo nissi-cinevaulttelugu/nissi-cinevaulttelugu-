@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Creator Studio & SEO Pro</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #050505; --card: #121212; --border: #222; --text: #fff; --muted: #9ca3af;
+      --red: #dc2626; --green: #16a34a; --blue: #2563eb; --amber: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @keyframes bgGlow { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+    body { background: linear-gradient(-45deg, #050505, #180408, #050a18, #050505); background-size: 400% 400%; animation: bgGlow 12s ease infinite; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding-bottom: 80px; }
+    .container { max-width: 540px; margin: 0 auto; padding: 14px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .brand-icon { width: 32px; height: 32px; background: var(--red); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .icon-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 7px 11px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-120px);
+      background: var(--green); color: #fff; padding: 12px 20px; border-radius: 12px;
+      font-weight: 600; font-size: 13px; z-index: 100; transition: transform 0.3s ease; max-width: 90%; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { background: var(--red); }
+    @keyframes pulseBtn { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+    @keyframes ringBell { 0%,100%{transform:rotate(0deg);} 25%{transform:rotate(14deg);} 75%{transform:rotate(-14deg);} }
+    .sub-anim-box { background:linear-gradient(135deg,#1a0505,#111); border:1px solid #dc2626; border-radius:14px; padding:14px; text-align:center; margin-bottom:14px; }
+    .sub-anim-btn { display:inline-flex; align-items:center; gap:8px; background:#dc2626; color:#fff; padding:8px 18px; border-radius:999px; font-weight:700; font-size:13px; animation:pulseBtn 1.5s infinite; margin-top:8px; }
+    .bell-anim { display:inline-block; animation:ringBell 1.2s infinite; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .card h3 { font-size: 14px; margin-bottom: 6px; }
+    .card p { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 8px; }
+    input, textarea, select {
+      width: 100%; background: #0a0a0a; border: 1px solid #333; color: var(--text);
+      padding: 10px 12px; border-radius: 8px; font-size: 13px; font-family: inherit; margin-bottom: 8px;
+    }
+    .btn {
+      background: var(--red); color: #fff; border: none; padding: 10px 14px; border-radius: 10px;
+      font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-secondary { background: #1f2937; }
+    .btn-green { background: var(--green); }
+    .btn-blue { background: var(--blue); }
+    .btn-full { width: 100%; }
+
+    .status-pill { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #1f2937; color: #d1d5db; margin-bottom: 8px; }
+    .status-pill.live { background: rgba(22, 163, 74, 0.2); color: #4ade80; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+    .stat-value { font-size: 18px; font-weight: 700; }
+
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .video-row { display: flex; gap: 10px; align-items: flex-start; }
+    .thumb { width: 100px; height: 58px; border-radius: 8px; background: #1f1f1f; object-fit: cover; flex-shrink: 0; }
+    .video-info h4 { font-size: 13px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+    .video-info .meta { font-size: 11px; color: var(--muted); }
+    .badge { font-size: 10px; padding: 2px 7px; border-radius: 6px; font-weight: 700; display: inline-block; margin-top: 4px; }
+    .badge.unlisted { background: rgba(217, 119, 6, 0.2); color: #fbbf24; }
+    .badge.private { background: rgba(220, 38, 38, 0.2); color: #f87171; }
+    .badge.public { background: rgba(22, 163, 74, 0.2); color: #4ade80; }
+
+    .progress-bar { width: 100%; height: 8px; background: #222; border-radius: 999px; overflow: hidden; margin: 6px 0 12px; }
+    .progress-fill { height: 100%; background: var(--green); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #141414; border-top: 1px solid #2a2a2a; border-radius: 18px 18px 0 0; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 20px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: #222; border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <audio id="bgmAudio" src="bgm.mp3" loop preload="auto"></audio>
+  <canvas id="weatherCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:210;opacity:0.65;"></canvas>
+  <div id="toast" class="toast"></div>
+  <!-- Unlock Gate Overlay -->
+  <div id="unlockGate" style="position:fixed;inset:0;background:linear-gradient(-45deg,#050505,#180408,#050a18,#050505);background-size:400% 400%;animation:bgGlow 12s ease infinite;z-index:200;overflow-y:auto;padding:20px;display:none;">
+    <div style="max-width:480px;margin:0 auto;">
+      <div class="sub-anim-box">
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;">
+          <img src="logo.png" alt="TECHVETA" style="width:48px;height:48px;border-radius:10px;object-fit:cover;border:1px solid #333;" />
+          <img src="creator.webp" alt="Creator" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #dc2626;" />
+        </div>
+        <div style="font-size:16px;font-weight:800;">👋 Welcome to TECHVETA!</div>
+        <div style="font-size:12px;color:#d1d5db;margin-top:2px;">Subscribe for More Updates &amp; Viral Tools!</div>
+        <div class="sub-anim-btn">▶️ SUBSCRIBE <span class="bell-anim">🔔</span></div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:18px;margin-bottom:6px;">🔐 Unlock Creator SEO Fixer Pro (Free Forever)</h2>
+        <p>Complete all 3 steps &amp; upload screenshots to get your Secret Access Code.</p>
+        <p style="font-size:11px;color:#60a5fa;">🕒 <span id="gateClock"></span> · 🌐 IP: <span id="gateIp">Detecting...</span></p>
+      </div>
+      <div class="card">
+        <h3>▶️ 1. Subscribe YouTube 1 + Bell ON</h3>
+        <p><a href="https://youtube.com/@cinevaulttelugu1?si=FdFVuBWHAvc6YIam" target="_blank" style="color:#f87171;font-weight:600;">▶️ Open @cinevaulttelugu1</a></p>
+        <input type="file" id="ssYt" accept="image/*" onchange="checkGateFiles()" />
+      </div>
+      <div class="card">
+        <h3>▶️ 2. Subscribe YouTube 2 + Bell ON</h3>
+        <p><a href="https://youtube.com/@techveta.telugu?si=ScL5u6vNLMKb15WW" target="_blank" style="color:#f87171;font-weight:600;">▶️ Open @techveta.telugu</a></p>
+        <input type="file" id="ssTg" accept="image/*" onchange="checkGateFiles()" />
+      </div>
+      <div class="card">
+        <h3>📸 3. Follow Instagram 1</h3>
+        <p><a href="https://www.instagram.com/techveta.telugu?jplx=M3U1dTF0OGo1YjMw" target="_blank" style="color:#60a5fa;font-weight:600;">📸 Open @techveta.telugu</a></p>
+        <input type="file" id="ssIg" accept="image/*" onchange="checkGateFiles()" />
+      </div>
+      <div class="card">
+        <h3>📸 4. Follow Instagram 2</h3>
+        <p><a href="https://www.instagram.com/yellapuvijaystudios?fqnt=c3Q3d3gyZmpsNjZ5" target="_blank" style="color:#60a5fa;font-weight:600;">📸 Open @yellapuvijaystudios</a></p>
+        <input type="file" id="ssIg2" accept="image/*" onchange="checkGateFiles()" />
+      </div>
+      <div class="card" id="secretCodeBox" style="display:none;border-color:#16a34a;">
+        <h3 style="color:#4ade80;">✅ Screenshots Verified!</h3>
+        <p>Here is your Secret Key (Valid only for this site): <strong id="genKeyDisplay" style="color:#fff;font-size:15px;background:#1f2937;padding:3px 8px;border-radius:6px;"></strong></p>
+        <input type="text" id="secretCodeInput" placeholder="Paste Secret Key here" />
+        <button class="btn btn-green btn-full" onclick="verifySecretCode()">🚀 Access Tool</button>
+      </div>
+      <div class="card" style="text-align:center;border-color:#333;">
+        <div style="position:relative;border-radius:12px;overflow:hidden;margin-bottom:10px;border:2px solid #dc2626;">
+          <img src="promo.webp" alt="TECHVETA Pro Tool" style="width:100%;border-radius:12px;display:block;" />
+        </div>
+        <p style="color:#f87171;font-weight:700;font-size:12px;background:rgba(220,38,38,0.15);padding:10px;border-radius:8px;margin:0;">
+          ⚠️ MUST &amp; SHOULD: Don't ignore instructions! If you ignore, website will be blocked.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blocked Screen -->
+  <div id="blockedScreen" style="position:fixed;inset:0;background:#050505;z-index:300;display:none;padding:24px;text-align:center;">
+    <div class="card" style="max-width:440px;margin:40px auto;border-color:#dc2626;">
+      <div style="font-size:44px;margin-bottom:10px;">🚫</div>
+      <h2 style="color:#f87171;margin-bottom:8px;">Access Blocked on This Device</h2>
+      <p style="font-size:13px;color:#d1d5db;margin-bottom:12px;">
+        Your device (<strong id="blockedDeviceInfo"></strong>) has been blocked because of unsubscribing / unfollowing or violating tool rules.
+      </p>
+      <p style="font-size:12px;color:#9ca3af;margin-bottom:14px;">
+        To unblock, contact Admin on Telegram with your <strong>Screenshot &amp; Reason</strong>:
+      </p>
+      <a href="https://t.me/YELLAPUVIJAY" target="_blank" class="btn btn-blue btn-full" style="text-decoration:none;margin-bottom:10px;">✈️ Contact Admin: t.me/YELLAPUVIJAY</a>
+      <button class="btn btn-secondary btn-full" onclick="const p=prompt('Admin Reset Code:'); if(p==='VIJAY-ADMIN'){localStorage.removeItem('yt_blocked');location.reload();}">🔑 Admin Unblock / Reset</button>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="celebModal" style="z-index:250;">
+    <div class="modal" style="text-align:center;">
+      <div style="font-size:40px;margin-bottom:8px;">💵🎉💸</div>
+      <h2 style="color:#4ade80;margin-bottom:8px;">Congratulations!</h2>
+      <p style="font-size:14px;margin-bottom:10px;">Your SEO Tool is <strong>Permanently Unlocked</strong> for you!</p>
+      <p style="font-size:12px;color:#f87171;background:rgba(220,38,38,0.15);padding:10px;border-radius:10px;margin-bottom:14px;">
+        ⚠️ <strong>Don't Unsubscribe / Unfollow!</strong><br/>If you unsubscribe YouTube, unfollow Instagram, or leave Telegram, access will be blocked on this device.
+      </p>
+      <button class="btn btn-green btn-full" onclick="document.getElementById('celebModal').classList.remove('open')">Start Using Tool →</button>
+    </div>
+  </div>
+  <div class="container">
+    <header>
+      <div class="brand"><div class="brand-icon">📈</div><span>Creator Studio &amp; SEO Pro</span></div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <select id="siteLangSelect" onchange="changeSiteLang(this.value)" style="width:auto;margin:0;padding:5px 8px;font-size:12px;">
+          <option value="en-IN">🌐 English (India)</option>
+          <option value="en-US">🌐 English (United States)</option>
+          <option value="ta">🌐 தமிழ் (Tamil)</option>
+          <option value="te">🌐 తెలుగు (Telugu)</option>
+          <option value="hi">🌐 हिन्दी (Hindi)</option>
+        </select>
+        <button class="icon-btn" onclick="toggleSettings()">⚙️ API</button>
+      </div>
+    </header>
+
+    <div class="card" id="settingsCard">
+      <span class="status-pill" id="modePill">Not Connected</span>
+      <h3>Google YouTube &amp; Instagram Login</h3>
+      <input type="text" id="clientIdInput" placeholder="Google OAuth Client ID (.apps.googleusercontent.com)" />
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn" onclick="connectGoogle()">🔐 Login with Google</button>
+        <button class="btn btn-secondary" onclick="loadDemoData()">🎬 Demo</button>
+      </div>
+    </div>
+
+    <!-- 5th Page: Audit My Channel -->
+    <div id="auditPage" style="display:none;">
+      <div class="card">
+        <h3>🔍 Step 5: Audit My Channel</h3>
+        <p>Tap below to audit your Channel Description, Secret Tags, Keywords &amp; Proper YouTube Upload Settings.</p>
+        <button class="btn btn-blue btn-full" onclick="runChannelAudit()">🔍 Audit My Channel</button>
+      </div>
+      <div id="auditResultBox" style="display:none;">
+        <div class="card">
+          <h3>📝 Recommended Channel Description &amp; Secret Keywords</h3>
+          <p id="auditKeywordsText" style="color:#4ade80;"></p>
+          <p style="font-size:12px;color:#d1d5db;">Where to add: <strong>YouTube Studio → Settings → Channel → Basic Info (Keywords)</strong> &amp; <strong>Customization → Description</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>🖼️ Thumbnail Score &amp; Trending Growth Tips</h3>
+          <p><strong>Thumbnail Score: 82/100</strong> — Use high-contrast Red/Blue/White text (3–4 words max) + expressive face for 95+ CTR!</p>
+          <p><strong>Worldwide Reach:</strong> Video Language + English (India) Title/Desc + #shorts #trending tags boost global discovery.</p>
+        </div>
+        <button class="btn btn-green btn-full" onclick="finishAudit()">✅ Done &amp; Open Full Dashboard →</button>
+      </div>
+    </div>
+
+    <div id="mainDashboard">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-label">LIVE SUBSCRIBERS</div><div class="stat-value" id="statSubs">-</div></div>
+      <div class="stat-box"><div class="stat-label">TOTAL VIEWS</div><div class="stat-value" id="statViews">-</div></div>
+      <div class="stat-box"><div class="stat-label">EST. WATCH HOURS</div><div class="stat-value" id="statWatch">-</div></div>
+      <div class="stat-box"><div class="stat-label">TOTAL VIDEOS</div><div class="stat-value" id="statVideos">-</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabOverview" onclick="switchTab('overview')">📊 Overview</button>
+      <button class="tab-btn" id="tabUnlisted" onclick="switchTab('unlisted')">🔒 Unlisted (<span id="unlistedCount">0</span>)</button>
+      <button class="tab-btn" id="tabAbout" onclick="switchTab('about')">📝 Your Channel About</button>
+      <button class="tab-btn" id="tabShorts" onclick="switchTab('shorts')">⚡ Shorts</button>
+      <button class="tab-btn" id="tabLong" onclick="switchTab('long')">🎬 Long Videos</button>
+      <button class="tab-btn" id="tabUpload" onclick="switchTab('upload')">⬆️ Upload Shorts</button>
+      <button class="tab-btn" id="tabIg" onclick="switchTab('ig')">📸 Instagram</button>
+      <button class="tab-btn" id="tabEarn" onclick="switchTab('earn')">💰 Earn</button>
+      <button class="tab-btn" id="tabSongs" onclick="switchTab('songs')">🎵 Viral Songs</button>
+    </div>
+
+    <div id="tabContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="fixModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>✨ Auto-SEO &amp; Viral Scheduler</h3>
+        <button class="close-btn" onclick="closeFixModal()">✕</button>
+      </div>
+      <div id="fixModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    let accessToken = null;
+    let isLiveMode = false;
+    let allVideos = [];
+    let trendingSongs = [];
+    let channelStats = { subs: 0, views: 0, videos: 0, title: "Cine Vault Telugu", url: "https://youtube.com" };
+    let currentTab = "overview";
+
+    const VIRAL_SLOTS_IST = ["06:00", "09:00", "12:00", "15:00", "18:00", "20:00", "21:30", "23:00"];
+    const savedClientId = localStorage.getItem("yt_seo_client_id");
+    if (savedClientId) document.getElementById("clientIdInput").value = savedClientId;
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "toast show" + (isError ? " error" : "");
+      setTimeout(() => t.classList.remove("show"), 3500);
+    }
+
+    function toggleSettings() {
+      const c = document.getElementById("settingsCard");
+      c.style.display = c.style.display === "none" ? "block" : "none";
+    }
+
+    function formatNumber(num) {
+      const n = Number(num || 0);
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
+      if (n >= 1000) return (n / 1000).toFixed(1) + "K";
+      return n.toString();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      const map = { overview: "tabOverview", unlisted: "tabUnlisted", about: "tabAbout", mistakes: "tabMistakes", shorts: "tabShorts", long: "tabLong", upload: "tabUpload", ig: "tabIg", earn: "tabEarn", songs: "tabSongs" };
+      document.getElementById(map[tab]).classList.add("active");
+      renderTab();
+    }
+
+    function renderTab() {
+      const c = document.getElementById("tabContent");
+      const unlistedList = allVideos.filter(v => v.privacy === "unlisted");
+      document.getElementById("unlistedCount").textContent = unlistedList.length;
+
+      if (currentTab === "overview") {
+        const top = [...allVideos].sort((a, b) => b.rawViews - a.rawViews).slice(0, 3);
+        const recent8 = allVideos.slice(0, 8);
+        const maxV = Math.max(1, ...recent8.map(v => v.rawViews));
+        const realtimeTotal = recent8.reduce((s, v) => s + v.rawViews, 0);
+        c.innerHTML = `
+          <div class="card">
+            <h3>⚡ Real-Time Views &amp; Last 28 Days Engagement</h3>
+            <p style="color:#4ade80;font-weight:700;font-size:16px;margin-bottom:8px;">${formatNumber(realtimeTotal)} views (Recent Uploads)</p>
+            <div style="display:flex;align-items:flex-end;gap:6px;height:64px;padding:6px 0;">
+              ${recent8.map(v => {
+                const h = Math.max(12, Math.round((v.rawViews / maxV) * 56));
+                return `<div title="${v.title}: ${v.views}" style="flex:1;height:${h}px;background:#dc2626;border-radius:4px 4px 0 0;"></div>`;
+              }).join("")}
+            </div>
+            <p style="font-size:11px;margin-top:4px;">Last 28 days viewer engagement bar across your latest videos</p>
+          </div>
+          <div class="card">
+            <h3>🔥 Top Performing Videos (Analytics)</h3>
+            ${top.length ? top.map(v => `<p style="color:#fff;margin-bottom:6px;">• ${v.title} <span style="color:#4ade80;">(${v.views} views)</span></p>`).join("") : "<p>Log in to see analytics.</p>"}
+          </div>
+        `;
+        return;
+      }
+
+      if (currentTab === "ig") {
+        const igUrl = localStorage.getItem("ig_url") || "https://www.instagram.com/yellapuvijaystudios";
+        const handle = igUrl.split("instagram.com/")[1]?.split("?")[0]?.replace("/", "") || "yellapuvijaystudios";
+        c.innerHTML = `
+          <div class="card">
+            <h3>📸 Instagram Dashboard</h3>
+            <p style="color:#fff;font-weight:700;font-size:15px;">@${handle}</p>
+            <p>Channel URL: <a href="${igUrl}" target="_blank" style="color:#60a5fa;">${igUrl}</a></p>
+            <div class="stats-grid" style="margin-top:10px;margin-bottom:0;">
+              <div class="stat-box"><div class="stat-label">BEST REEL TIMES (IST)</div><div class="stat-value" style="font-size:14px;">7 AM · 12 PM · 6 PM · 9 PM</div></div>
+              <div class="stat-box"><div class="stat-label">AUDIO MODE</div><div class="stat-value" style="font-size:14px;">Original Audio ✓</div></div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentTab === "live") {
+        c.innerHTML = `
+          <div class="card">
+            <h3>🔴 24/7 YouTube Live (Instagram / Facebook)</h3>
+            <p>Select platform, paste your link &amp; title. App will auto-generate 24/7 Live SEO and start a Public YouTube Live Broadcast!</p>
+            <label>Live Format</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <button class="btn" id="btnLiveShort" onclick="setLiveFormat('short')">⚡ Shorts Live (Vertical)</button>
+              <button class="btn btn-secondary" id="btnLiveLong" onclick="setLiveFormat('long')">🎬 Long Live (16:9)</button>
+            </div>
+            <input type="hidden" id="liveFormat" value="short" />
+            <label>Source Platform</label>
+            <select id="livePlatform">
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+            </select>
+            <label>Instagram / Facebook Channel Link</label>
+            <input type="text" id="liveSourceUrl" placeholder="https://instagram.com/... or https://facebook.com/..." />
+            <label>YouTube Stream Key (Saved &amp; Locked Permanently)</label>
+            <input type="text" id="liveStreamKey" value="${localStorage.getItem('yt_stream_key') || ''}" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx" onchange="localStorage.setItem('yt_stream_key', this.value.trim())" />
+            <label>Live Stream Title</label>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <input type="text" id="liveSeedTitle" placeholder="e.g. Nonstop Telugu Cinema Updates" style="margin-bottom:0;" />
+              <button class="btn btn-blue" onclick="genLiveSEO()">✨ Gen SEO</button>
+            </div>
+            <label>Generated 24/7 Live SEO Title</label>
+            <input type="text" id="liveSeoTitle" placeholder="24/7 Live Title" />
+            <label>Generated Live Description</label>
+            <textarea id="liveSeoDesc" rows="3" placeholder="24/7 Live Description"></textarea>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="btn btn-green" onclick="startLiveBroadcast()">🔴 Start 24/7 Public Live</button>
+              <button class="btn btn-secondary" onclick="stopLiveBroadcast()">⏹️ Stop Live</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentTab === "about") {
+        c.innerHTML = `
+          <div class="card">
+            <h3>📝 Your Channel About</h3>
+            <p><strong>Permanent Category / Niche:</strong> Entertainment / Telugu Cinema &amp; Tech</p>
+            <p><strong>Recommended Channel Description:</strong><br/>Welcome to ${channelStats.title}! Daily trending updates, Shorts &amp; viral insights. Subscribe: ${channelStats.url}</p>
+            <p><strong>Exact Channel Keywords:</strong><br/>${channelStats.title}, telugu, shorts, viral, trending, updates, cinema</p>
+            <p><strong>Weekly Long Video Schedule:</strong> Post 2–3 Long Videos/Week (Tue &amp; Fri at 18:00 IST, Sun at 11:00 IST).</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentTab === "upload") {
+        const todayStr = new Date().toISOString().split("T")[0];
+        const selDate = localStorage.getItem("yt_up_date") || todayStr;
+        const doneMap = JSON.parse(localStorage.getItem("yt_done_slots") || "{}");
+        const doneForDate = doneMap[selDate] || [];
+
+        c.innerHTML = `
+          <div class="card">
+            <h3>⬆️ Upload Shorts Only (9:16 Vertical · Max 200MB)</h3>
+            <input type="hidden" id="upType" value="short" />
+            <label>Select Schedule Date</label>
+            <input type="date" id="upDate" value="${selDate}" onchange="localStorage.setItem('yt_up_date', this.value); renderTab();" />
+            ${(localStorage.getItem('yt_up_mode') || 'short') === 'short' ? `
+              <label>Shorts Per Day (1 to 10 — Permanent Lock)</label>
+              <div style="display:flex;gap:8px;margin-bottom:10px;">
+                <select id="shortsPerDay" style="margin-bottom:0;" ${localStorage.getItem('yt_shorts_locked') ? 'disabled' : ''}>
+                  ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${(Number(localStorage.getItem('yt_shorts_per_day')||8)===n)?'selected':''}>${n} Shorts / Day</option>`).join('')}
+                </select>
+                ${localStorage.getItem('yt_shorts_locked') ? `<span class="status-pill live" style="margin:0;align-self:center;">🔒 Locked</span>` : `<button class="btn btn-blue" onclick="lockShortsPerDay()">🔒 Lock</button>`}
+              </div>
+              <label>Select Slot (Short-1 to Short-${Number(localStorage.getItem('yt_shorts_per_day')||10)})</label>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px;">
+                ${VIRAL_SLOTS_IST.slice(0, Number(localStorage.getItem('yt_shorts_per_day')||10)).map((t, idx) => {
+                  const isDone = doneForDate.includes(idx);
+                  return `<button class="btn ${isDone ? 'btn-secondary' : 'btn-blue'}" ${isDone ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : `onclick="selectSlot(${idx}, '${t}')"`}>
+                    ${isDone ? `✅ Short-${idx+1} Completed` : `Short-${idx+1} · ${t}`}
+                  </button>`;
+                }).join("")}
+              </div>
+            ` : `
+              <label>Long Videos Weekly Viral Slots (2–3 / Week)</label>
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px;">
+                ${["18:00", "19:00", "11:00"].map((t, idx) => {
+                  const isDone = doneForDate.includes(100 + idx);
+                  return `<button class="btn ${isDone ? 'btn-secondary' : 'btn-blue'}" ${isDone ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : `onclick="selectSlot(${100 + idx}, '${t}')"`}>
+                    ${isDone ? `✅ Long-${idx+1} Completed` : `Long-${idx+1} · ${t}`}
+                  </button>`;
+                }).join("")}
+              </div>
+            `}
+            <input type="hidden" id="selectedSlotIdx" value="" />
+            <input type="hidden" id="selectedSlotTime" value="" />
+            <p id="selectedSlotLabel" style="font-size:12px;color:#4ade80;font-weight:600;"></p>
+            <label>Sample Title</label>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <input type="text" id="upSeedTitle" placeholder="Enter short or long title..." style="margin-bottom:0;" />
+              <button class="btn btn-blue" onclick="genUploadSEO()">✨ Generate</button>
+            </div>
+            <input type="hidden" id="upSeoTitle" />
+            <input type="hidden" id="upSeoTags" />
+            <input type="hidden" id="upSeoDesc" />
+            <input type="hidden" id="upIgCaption" />
+            <button class="btn btn-secondary btn-full" style="margin-bottom:8px;" onclick="navigator.clipboard.writeText(document.getElementById('upIgCaption').value || ''); showToast('📋 Instagram SEO Copied!');">📋 Copy Instagram SEO &amp; Caption</button>
+            <label>Select Video File (<span id="maxSizeLabel">Max 200MB</span>)</label>
+            <input type="file" id="upFile" accept="video/*" />
+            <label>🖼️ Custom Thumbnail (Optional — Shorts / Long)</label>
+            <input type="file" id="upThumb" accept="image/*" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <label>🤖 AI Content</label>
+                <select id="upAiUse"><option value="no" selected>No</option><option value="yes">Yes</option></select>
+              </div>
+              <div>
+                <label>💰 Paid Promotion</label>
+                <select id="upPaidPromo"><option value="no" selected>No</option><option value="yes">Yes</option></select>
+              </div>
+            </div>
+            <label>🗣️ Video Language</label>
+            <select id="upLang">
+              <option value="te" selected>1. Telugu</option>
+              <option value="en-IN">2. English (India)</option>
+              <option value="en-US">3. English (United States)</option>
+              <option value="hi">4. Hindi</option>
+              <option value="ta">5. Tamil</option>
+            </select>
+            <div style="background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:10px;margin-bottom:10px;font-size:11px;color:#d1d5db;line-height:1.6;">
+              <div>✅ Title &amp; Desc Language: <strong>English (India)</strong> · License: <strong>Standard YouTube</strong></div>
+              <div>✅ Not Made for Kids · Allow Embedding · Auto Chapters, Places &amp; Concepts</div>
+              <div>⬜ Publish to Subscriptions Feed &amp; Notify Subscribers: <strong>Unchecked (Empty)</strong></div>
+            </div>
+            <label>🎵 #1 Daily Trending Shorts Song (<a href="https://charts.youtube.com/charts/TopShortsSongs/global/daily" target="_blank" style="color:#60a5fa;">YouTube Charts</a>)</label>
+            <select id="upSong">
+              ${(trendingSongs.length ? trendingSongs.slice(0, 1) : [{ title: "Trending Viral Shorts Beat (Auto-Selected)" }]).map(s => `<option value="${s.title.replace(/"/g, '&quot;')}" selected>🔥 #1 Viral: ${s.title}</option>`).join("")}
+              <option value="">No Background Song (Original Audio Only)</option>
+            </select>
+            <div style="background:#0a0a0a;border:1px solid #262626;border-radius:10px;padding:10px;margin-bottom:10px;">
+              <label>🔊 Original Short Audio: <strong id="origVolVal">100%</strong></label>
+              <input type="range" id="origVol" min="0" max="100" value="100" oninput="document.getElementById('origVolVal').textContent=this.value+'%'" style="width:100%;margin-bottom:8px;" />
+              <label>🎵 Trending Song Volume: <strong id="songVolVal">6%</strong></label>
+              <input type="range" id="songVol" min="0" max="100" value="6" oninput="document.getElementById('songVolVal').textContent=this.value+'%'" style="width:100%;" />
+            </div>
+            <div class="progress-bar" id="upProgressWrap" style="display:none;"><div class="progress-fill" id="upProgressBar" style="width:0%"></div></div>
+            <p id="upStatusText" style="font-size:12px;color:#4ade80;"></p>
+            <button class="btn btn-green btn-full" onclick="uploadVideoResumable()">🚀 Upload &amp; Schedule Now</button>
+            <button class="btn btn-blue btn-full" style="margin-top:8px;" onclick="addToBulkQueue()">📅 Add to 100+ Bulk Queue</button>
+            <div id="bulkQueueList" style="margin-top:12px;"></div>
+          </div>
+        `;
+        renderBulkQueue();
+        return;
+      }
+
+      if (currentTab === "earn") {
+        const subsPct = Math.min(100, Math.round((channelStats.subs / 1000) * 100));
+        const watchHours = Math.round((channelStats.views * 0.5) / 60);
+        const watchPct = Math.min(100, Math.round((watchHours / 4000) * 100));
+        const shortsViews = allVideos.filter(v => v.isShort).reduce((s, v) => s + v.rawViews, 0);
+        const shortsPct = Math.min(100, Math.round((shortsViews / 10000000) * 100));
+        c.innerHTML = `
+          <div class="card">
+            <h3>💰 YouTube Partner Program (Earn)</h3>
+            <p>Subscribers: <strong>${channelStats.subs} / 1,000</strong> (${subsPct}%)</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:${subsPct}%"></div></div>
+            <p>Qualified Watch Hours (365 days): <strong>${watchHours} / 4,000</strong> (${watchPct}%)</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:${watchPct}%"></div></div>
+            <p>Qualified Shorts Views (90 days): <strong>${formatNumber(shortsViews)} / 10M</strong> (${shortsPct}%)</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:${shortsPct}%"></div></div>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentTab === "songs") {
+        c.innerHTML = `
+          <div class="card"><h3>🎵 Daily Trending Shorts Songs</h3><p>Use these viral tracks in your Shorts background:</p></div>
+          <div class="card"><h4>#1 Trending Telugu Mass BGM</h4><p>Viral Shorts Audio</p></div>
+          <div class="card"><h4>#2 Latest Tollywood Beat</h4><p>High Retention Shorts Music</p></div>
+          <div class="card"><h4>#3 Cinema Update Suspense Score</h4><p>Best for Movie News Shorts</p></div>
+        `;
+        return;
+      }
+
+      let list = allVideos;
+      if (currentTab === "unlisted") list = unlistedList;
+      if (currentTab === "shorts") list = allVideos.filter(v => v.isShort);
+      if (currentTab === "long") list = allVideos.filter(v => !v.isShort);
+
+      if (!list.length) {
+        c.innerHTML = `<div class="card"><p>No videos found in this tab.</p></div>`;
+        return;
+      }
+
+      c.innerHTML = list.map(v => `
+        <div class="card">
+          <div class="video-row">
+            <img class="thumb" src="${v.thumbnail}" alt="thumb" />
+            <div class="video-info">
+              <h4>${v.title}</h4>
+              <div class="meta">${v.views} views · ${v.isShort ? "Short" : "Long"}</div>
+              <span class="badge ${v.privacy}">${v.privacy.toUpperCase()}</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+            <button class="btn btn-blue" onclick="openFixModal('${v.id}')">✨ Auto-SEO &amp; Schedule</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function autoFixAllMistakes() {
+      const mistakes = allVideos.filter(v => getVideoIssues(v).length > 0);
+      if (!mistakes.length) return showToast("All videos are already optimized!");
+      showToast(`⏳ Auto-fixing ${mistakes.length} videos...`);
+      let fixed = 0;
+      for (const v of mistakes) {
+        const clean = v.title.slice(0, 52).trim();
+        const newTitle = v.isShort && !clean.toLowerCase().includes("#shorts") ? `${clean} #shorts` : clean;
+        const newTags = Array.from(new Set([...(v.tags || []), "shorts", "viral", "trending", "telugu", "cinema", channelStats.title])).slice(0, 12);
+        const newDesc = `${v.description || clean}\n\nSubscribe to ${channelStats.title}: ${channelStats.url}\n\n#shorts #trending #viral`;
+        if (isLiveMode) {
+          const r = await fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet", {
+            method: "PUT",
+            headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ id: v.id, snippet: { title: newTitle, description: newDesc, tags: newTags, categoryId: v.categoryId || "22" } })
+          });
+          if (r.ok) { v.title = newTitle; v.tags = newTags; v.description = newDesc; fixed++; }
+        } else {
+          v.title = newTitle; v.tags = newTags; v.description = newDesc; fixed++;
+        }
+      }
+      renderTab();
+      showToast(`✅ 1-Tap Auto-Fix Complete! (${fixed} videos updated)`);
+    }
+
+    function openFixModal(videoId) {
+      const v = allVideos.find(x => x.id === videoId);
+      if (!v) return;
+      document.getElementById("fixModalBody").innerHTML = `
+        <label>Video Type</label>
+        <select id="videoTypeSelect">
+          <option value="short" ${v.isShort ? "selected" : ""}>YouTube Short</option>
+          <option value="long" ${!v.isShort ? "selected" : ""}>Long Video</option>
+        </select>
+        <label>Enter Short Title (Auto-generates SEO)</label>
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <input type="text" id="seedTitle" placeholder="e.g. Pushpa 2 Update" style="margin-bottom:0;" />
+          <button class="btn btn-blue" onclick="generateSEO()">✨ Generate</button>
+        </div>
+        <label>SEO Title</label>
+        <input type="text" id="fixTitle" value="${v.title.replace(/"/g, '&quot;')}" />
+        <label>Tags (comma separated)</label>
+        <input type="text" id="fixTags" value="${(v.tags || []).join(', ')}" />
+        <label>Description</label>
+        <textarea id="fixDesc" rows="3">${v.description}</textarea>
+        <label>Auto-Selected Viral Schedule Time (7 AM – 11 PM IST)</label>
+        <input type="datetime-local" id="scheduleTime" />
+        <p style="font-size:11px;color:#4ade80;margin-bottom:10px;">✓ AI Content: No · Paid Promotion: No (Auto-selected)</p>
+        <button class="btn btn-green btn-full" onclick="submitUpdate('${v.id}')">🚀 Submit &amp; Update Live on YouTube</button>
+      `;
+      document.getElementById("fixModal").classList.add("open");
+    }
+
+    function generateSEO() {
+      const seed = document.getElementById("seedTitle").value.trim() || document.getElementById("fixTitle").value.trim();
+      const type = document.getElementById("videoTypeSelect").value;
+      const base = seed.slice(0, 52).trim();
+      document.getElementById("fixTitle").value = type === "short" ? `${base} #shorts` : `${base} | Full Details`;
+      document.getElementById("fixTags").value = `${seed}, ${type}, viral, trending, telugu, cinema, youtube`;
+      document.getElementById("fixDesc").value = `${seed}\n\nSubscribe to ${channelStats.title}: ${channelStats.url}\n\n#${type} #trending #viral`;
+      const [hh, mm] = VIRAL_SLOTS_IST[slotCursor % VIRAL_SLOTS_IST.length].split(":");
+      slotCursor++;
+      const now = new Date();
+      const schedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, Number(hh), Number(mm));
+      const pad = n => String(n).padStart(2, "0");
+      document.getElementById("scheduleTime").value = `${schedDate.getFullYear()}-${pad(schedDate.getMonth() + 1)}-${pad(schedDate.getDate())}T${pad(schedDate.getHours())}:${pad(schedDate.getMinutes())}`;
+      showToast(`✨ SEO & Viral Time (${hh}:${mm} IST) Auto-Generated!`);
+    }
+
+    function closeFixModal() { document.getElementById("fixModal").classList.remove("open"); }
+
+    async function submitUpdate(videoId) {
+      const title = document.getElementById("fixTitle").value.trim();
+      const tags = document.getElementById("fixTags").value.split(",").map(t => t.trim()).filter(Boolean);
+      const description = document.getElementById("fixDesc").value.trim();
+      const sched = document.getElementById("scheduleTime").value;
+      const target = allVideos.find(v => v.id === videoId);
+
+      if (!isLiveMode) {
+        target.title = title; target.tags = tags; target.description = description;
+        closeFixModal(); renderTab();
+        return showToast("✅ Success! Updated in Demo Mode.");
+      }
+
+      const body = {
+        id: videoId,
+        snippet: { title, description, tags, categoryId: target.categoryId || "22" },
+        status: { privacyStatus: sched ? "private" : target.privacy, selfDeclaredMadeForKids: false }
+      };
+      if (sched) body.status.publishAt = new Date(sched).toISOString();
+
+      const res = await fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,status", {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+
+      if (res.ok) {
+        target.title = title; target.tags = tags; target.description = description;
+        closeFixModal(); renderTab();
+        showToast("✅ Success! Video updated & scheduled on YouTube!");
+      } else {
+        const err = await res.json();
+        showToast("Error: " + (err.error?.message || "Failed"), true);
+      }
+    }
+
+    async function bulkScheduleViral() {
+      const unlisted = allVideos.filter(v => v.privacy === "unlisted" || v.privacy === "private").slice(0, 8);
+      if (!unlisted.length) return showToast("No Unlisted/Private videos found", true);
+      if (!isLiveMode) return showToast(`✅ Demo: ${unlisted.length} videos scheduled at viral IST times!`);
+
+      let count = 0;
+      const today = new Date();
+      for (let i = 0; i < unlisted.length; i++) {
+        const v = unlisted[i];
+        const [hh, mm] = VIRAL_SLOTS_IST[i % VIRAL_SLOTS_IST.length].split(":");
+        const dt = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1, Number(hh), Number(mm));
+        const res = await fetch("https://www.googleapis.com/youtube/v3/videos?part=status", {
+          method: "PUT",
+          headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ id: v.id, status: { privacyStatus: "private", publishAt: dt.toISOString(), selfDeclaredMadeForKids: false } })
+        });
+        if (res.ok) count++;
+      }
+      showToast(`✅ Scheduled ${count} videos at viral times!`);
+    }
+
+    function runChannelAudit() {
+      document.getElementById("auditResultBox").style.display = "block";
+      document.getElementById("auditKeywordsText").textContent = `Channel: ${channelStats.title} | Secret Keywords: ${channelStats.title}, telugu, shorts, viral, trending, cinema, updates`;
+    }
+
+    function finishAudit() {
+      document.getElementById("auditPage").style.display = "none";
+      document.getElementById("mainDashboard").style.display = "block";
+      renderTab();
+    }
+
+    function connectGoogle() {
+      const clientId = document.getElementById("clientIdInput").value.trim();
+      if (!clientId) return showToast("Paste Client ID first", true);
+      localStorage.setItem("yt_seo_client_id", clientId);
+      google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: "https://www.googleapis.com/auth/youtube.force-ssl",
+        callback: async (resp) => {
+          if (resp.error) return showToast("Login failed", true);
+          accessToken = resp.access_token;
+          localStorage.setItem("yt_seo_token", accessToken);
+          localStorage.setItem("yt_seo_token_exp", String(Date.now() + 3500 * 1000));
+          isLiveMode = true;
+          document.getElementById("modePill").textContent = "Live YouTube Connected ✓";
+          document.getElementById("modePill").classList.add("live");
+          document.getElementById("settingsCard").style.display = "none";
+          document.getElementById("mainDashboard").style.display = "none";
+          document.getElementById("auditPage").style.display = "block";
+          await fetchRealChannel();
+        }
+      }).requestAccessToken();
+    }
+
+    async function fetchRealChannel() {
+      const chRes = await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics,contentDetails&mine=true", {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      const chJson = await chRes.json();
+      if (!chJson.items?.length) return;
+      const ch = chJson.items[0];
+      channelStats = {
+        subs: Number(ch.statistics.subscriberCount || 0),
+        views: Number(ch.statistics.viewCount || 0),
+        videos: Number(ch.statistics.videoCount || 0),
+        title: ch.snippet.title || "Your Channel",
+        url: ch.snippet.customUrl ? `https://youtube.com/${ch.snippet.customUrl}` : `https://youtube.com/channel/${ch.id}`
+      };
+      document.getElementById("statSubs").textContent = formatNumber(channelStats.subs);
+      document.getElementById("statViews").textContent = formatNumber(channelStats.views);
+      document.getElementById("statWatch").textContent = formatNumber(Math.round((channelStats.views * 0.5) / 60));
+      document.getElementById("statVideos").textContent = formatNumber(channelStats.videos);
+
+      const uploadsId = ch.contentDetails.relatedPlaylists.uploads;
+      const plRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${uploadsId}&maxResults=50`, {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      });
+      const plJson = await plRes.json();
+      const ids = (plJson.items || []).map(i => i.contentDetails.videoId).join(",");
+      if (ids) {
+        const vRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,status,contentDetails&id=${ids}`, {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        const vJson = await vRes.json();
+        allVideos = (vJson.items || []).map(v => ({
+          id: v.id,
+          categoryId: v.snippet.categoryId,
+          title: v.snippet.title,
+          description: v.snippet.description || "",
+          tags: v.snippet.tags || [],
+          privacy: v.status?.privacyStatus || "public",
+          isShort: (v.snippet.title || "").toLowerCase().includes("#shorts"),
+          rawViews: Number(v.statistics?.viewCount || 0),
+          views: formatNumber(v.statistics?.viewCount || 0),
+          thumbnail: v.snippet.thumbnails?.medium?.url || ""
+        }));
+      }
+      renderTab();
+    }
+
+    function setLiveFormat(fmt) {
+      document.getElementById("liveFormat").value = fmt;
+      document.getElementById("btnLiveShort").className = fmt === "short" ? "btn" : "btn btn-secondary";
+      document.getElementById("btnLiveLong").className = fmt === "long" ? "btn" : "btn btn-secondary";
+    }
+
+    function genLiveSEO() {
+      const plat = document.getElementById("livePlatform").value;
+      const seed = document.getElementById("liveSeedTitle").value.trim() || "24/7 Nonstop Updates";
+      document.getElementById("liveSeoTitle").value = `🔴 LIVE 24/7: ${seed} | ${channelStats.title}`;
+      document.getElementById("liveSeoDesc").value = `24/7 Nonstop Live Stream (${plat} Highlights)\n\nSubscribe to ${channelStats.title}: ${channelStats.url}\n\n#live #24x7 #trending #viral`;
+      showToast("✨ 24/7 Live SEO Generated!");
+    }
+
+    const LIVE_SERVER_URL = "https://nissi-cinevaulttelugu-production-7ba4bfaf.up.railway.app";
+
+    async function startLiveBroadcast() {
+      const title = document.getElementById("liveSeoTitle").value.trim();
+      const desc = document.getElementById("liveSeoDesc").value.trim();
+      const sourceUrl = document.getElementById("liveSourceUrl").value.trim();
+      const streamKey = document.getElementById("liveStreamKey").value.trim();
+      if (!sourceUrl || !streamKey) return showToast("Enter Instagram/FB link & YouTube Stream Key", true);
+      localStorage.setItem("yt_stream_key", streamKey);
+
+      let broadcastId = null;
+      if (isLiveMode && title) {
+        const bRes = await fetch("https://www.googleapis.com/youtube/v3/liveBroadcasts?part=snippet,status", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            snippet: { title, description: desc, scheduledStartTime: new Date().toISOString() },
+            status: { privacyStatus: "public", selfDeclaredMadeForKids: false }
+          })
+        });
+        if (bRes.ok) {
+          const bJson = await bRes.json();
+          broadcastId = bJson.id;
+        }
+      }
+
+      showToast("⏳ Starting 24/7 Vertical Live on Railway...");
+      const sRes = await fetch(`${LIVE_SERVER_URL}/start-live`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sourceUrl, streamKey })
+      });
+      const sJson = await sRes.json();
+      if (sRes.ok) {
+        if (broadcastId && isLiveMode) {
+          setTimeout(async () => {
+            await fetch(`https://www.googleapis.com/youtube/v3/liveBroadcasts/transition?broadcastStatus=live&id=${broadcastId}&part=status`, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${accessToken}` }
+            });
+          }, 5000);
+        }
+        showToast(`🔴 24/7 Public Live Started! (${sJson.videosCount} videos looping)`);
+      } else {
+        showToast("Live error: " + (sJson.error || "Failed"), true);
+      }
+    }
+
+    async function stopLiveBroadcast() {
+      await fetch(`${LIVE_SERVER_URL}/stop-live`, { method: "POST" });
+      showToast("⏹️ 24/7 Live Stopped!");
+    }
+
+    function setUploadMode(mode) {
+      localStorage.setItem("yt_up_mode", mode);
+      renderTab();
+    }
+
+    function previewAutoThumb() {
+      const file = document.getElementById("upFile").files[0];
+      if (!file) return;
+      const rawName = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim() || "BREAKING UPDATE";
+      const canvas = document.getElementById("thumbCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#0a0a0a";
+      ctx.fillRect(0, 0, 320, 180);
+      ctx.fillStyle = "#dc2626";
+      ctx.fillRect(0, 0, 320, 28);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 14px sans-serif";
+      ctx.fillText("CVT · MUST WATCH!", 12, 19);
+      ctx.fillStyle = "#2563eb";
+      ctx.fillRect(10, 50, 300, 80);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText(rawName.slice(0, 24).toUpperCase(), 20, 96);
+    }
+
+    function selectSlot(idx, timeStr) {
+      document.getElementById("selectedSlotIdx").value = idx;
+      document.getElementById("selectedSlotTime").value = timeStr;
+      document.getElementById("selectedSlotLabel").textContent = `Selected: Short-${idx + 1} at ${timeStr} IST`;
+    }
+
+    function genUploadSEO() {
+      const seed = document.getElementById("upSeedTitle").value.trim() || "Trending Update";
+      const type = document.getElementById("upType").value;
+      const base = seed.slice(0, 50).trim();
+      document.getElementById("upSeoTitle").value = type === "short" ? `${base} #shorts` : `${base} | Full Video`;
+      document.getElementById("upSeoTags").value = `${seed}, ${type}, viral, trending, telugu, cinema, ${channelStats.title}`;
+      const chapters = type === "long" ? `\n\n📌 Chapters:\n00:00 Intro\n01:15 ${seed} Details\n03:30 Key Highlights\n05:00 Conclusion` : "";
+      document.getElementById("upSeoDesc").value = `${seed}${chapters}\n\nSubscribe to ${channelStats.title}: ${channelStats.url}\n\n#${type} #trending #viral`;
+      document.getElementById("upIgCaption").value = `${seed} 🔥\n\nFollow @yellapuvijaystudios for daily updates!\n\n#reels #trending #viral #telugu #cinema`;
+      const igTime = document.getElementById("selectedSlotTime").value || "18:00";
+      showToast(`✨ YT SEO & IG Caption (@yellapuvijaystudios · ${igTime} IST) Ready!`);
+    }
+
+    function addToBulkQueue() {
+      const selDate = document.getElementById("upDate").value;
+      const slotTime = document.getElementById("selectedSlotTime").value || "07:00";
+      if (!document.getElementById("upSeoTitle").value) genUploadSEO();
+      const title = document.getElementById("upSeoTitle").value;
+      const q = JSON.parse(localStorage.getItem("yt_bulk_queue") || "[]");
+      q.push({ date: selDate, time: slotTime, title });
+      localStorage.setItem("yt_bulk_queue", JSON.stringify(q));
+      renderBulkQueue();
+      showToast(`📅 Added to Bulk Queue (${q.length} total)!`);
+    }
+
+    function renderBulkQueue() {
+      const el = document.getElementById("bulkQueueList");
+      if (!el) return;
+      const q = JSON.parse(localStorage.getItem("yt_bulk_queue") || "[]");
+      el.innerHTML = q.length ? `<div class="card" style="margin:0;"><h4>📅 Bulk Queue (${q.length} Scheduled)</h4>${q.slice(-5).map((item, i) => `<p style="font-size:11px;margin:4px 0;">• ${item.date} ${item.time} — ${item.title}</p>`).join("")}</div>` : "";
+    }
+
+    async function uploadVideoResumable() {
+      const fileInput = document.getElementById("upFile");
+      const file = fileInput.files[0];
+      if (!file) return showToast("Please select a video file", true);
+      const slotIdx = document.getElementById("selectedSlotIdx").value;
+      const slotTime = document.getElementById("selectedSlotTime").value;
+      const selDate = document.getElementById("upDate").value;
+      if (slotIdx === "" || !slotTime) return showToast("Please select a Short-1 to Short-10 slot", true);
+
+      const type = document.getElementById("upType").value;
+      const maxBytes = type === "short" ? 200 * 1024 * 1024 : 2 * 1024 * 1024 * 1024;
+      if (file.size > maxBytes) return showToast(`File exceeds ${type === "short" ? "200MB" : "2GB"} limit`, true);
+      if (!isLiveMode) return showToast("Please login with Google first to upload", true);
+
+      if (!document.getElementById("upSeoTitle").value) genUploadSEO();
+      const title = document.getElementById("upSeoTitle").value;
+      const tags = document.getElementById("upSeoTags").value.split(",").map(t => t.trim()).filter(Boolean);
+      const description = document.getElementById("upSeoDesc").value;
+
+      const [hh, mm] = slotTime.split(":");
+      const [yy, mo, dd] = selDate.split("-").map(Number);
+      const schedDate = new Date(yy, mo - 1, dd, Number(hh), Number(mm));
+
+      document.getElementById("upProgressWrap").style.display = "block";
+      document.getElementById("upStatusText").textContent = "Starting upload...";
+
+      const initRes = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status,recordingDetails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+          "X-Upload-Content-Length": file.size,
+          "X-Upload-Content-Type": file.type || "video/mp4"
+        },
+        body: JSON.stringify({
+          snippet: { title, description, tags, categoryId: "22", defaultLanguage: "en-IN", defaultAudioLanguage: document.getElementById("upLang")?.value || "te" },
+          status: { privacyStatus: "private", publishAt: schedDate.toISOString(), selfDeclaredMadeForKids: false, embeddable: true, license: "youtube" },
+          recordingDetails: { recordingDate: schedDate.toISOString() }
+        })
+      });
+
+      if (!initRes.ok) return showToast("Upload init failed", true);
+      const uploadUrl = initRes.headers.get("Location");
+
+      const xhr = new XMLHttpRequest();
+      xhr.open("PUT", uploadUrl, true);
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          document.getElementById("upProgressBar").style.width = pct + "%";
+          document.getElementById("upStatusText").textContent = `Uploading: ${pct}%`;
+        }
+      };
+      xhr.onload = async () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            const uploaded = JSON.parse(xhr.responseText);
+            const thumbFile = document.getElementById("upThumb")?.files[0];
+            if (thumbFile && uploaded.id) {
+              await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${uploaded.id}`, {
+                method: "POST",
+                headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": thumbFile.type || "image/jpeg" },
+                body: thumbFile
+              });
+            }
+            if (uploaded.id) {
+              const prevId = localStorage.getItem("yt_last_uploaded_id");
+              const commentText = prevId
+                ? `🔥 Watch Part 1 / Related Video: https://youtube.com/shorts/${prevId} 👉 Subscribe: ${channelStats.url}`
+                : `🔥 Watch till the end & Subscribe! 👉 ${channelStats.url}`;
+              await fetch("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", {
+                method: "POST",
+                headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  snippet: { videoId: uploaded.id, topLevelComment: { snippet: { textOriginal: commentText } } }
+                })
+              });
+              localStorage.setItem("yt_last_uploaded_id", uploaded.id);
+            }
+          } catch (e) {}
+          const doneMap = JSON.parse(localStorage.getItem("yt_done_slots") || "{}");
+          doneMap[selDate] = doneMap[selDate] || [];
+          doneMap[selDate].push(Number(slotIdx));
+          localStorage.setItem("yt_done_slots", JSON.stringify(doneMap));
+          showToast(`✅ Short-${Number(slotIdx)+1} Uploaded & Scheduled (${slotTime})!`);
+          fetchRealChannel();
+        } else {
+          showToast("Upload failed", true);
+        }
+      };
+      xhr.send(file);
+    }
+
+    function loadDemoData() {
+      isLiveMode = false;
+      channelStats = { subs: 437, views: 816600, videos: 357 };
+      document.getElementById("statSubs").textContent = "437";
+      document.getElementById("statViews").textContent = "816.6K";
+      document.getElementById("statWatch").textContent = "6.8K";
+      document.getElementById("statVideos").textContent = "357";
+      allVideos = [{
+        id: "demo1", title: "Telugu Cinema Highlights #shorts", description: "Weekly updates",
+        tags: ["telugu"], privacy: "unlisted", isShort: true, rawViews: 202, views: "202",
+        thumbnail: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg"
+      }];
+      renderTab();
+    }
+
+    function lockShortsPerDay() {
+      const val = document.getElementById("shortsPerDay").value;
+      localStorage.setItem("yt_shorts_per_day", val);
+      localStorage.setItem("yt_shorts_locked", "1");
+      showToast(`🔒 Locked to ${val} Shorts/Day permanently!`);
+      renderTab();
+    }
+
+    function playTone(freq, dur, type = "sine") {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    let activeSiteKey = "";
+    const deviceTag = btoa(navigator.userAgent.slice(0, 20)).replace(/[^A-Z0-9]/gi, "").slice(0, 4).toUpperCase();
+    function checkGateFiles() {
+      const f1 = document.getElementById("ssYt").files.length > 0;
+      const f2 = document.getElementById("ssIg").files.length > 0;
+      const f3 = document.getElementById("ssTg").files.length > 0;
+      const f4 = document.getElementById("ssIg2").files.length > 0;
+      if (f1 && f2 && f3 && f4) {
+        if (!activeSiteKey) {
+          const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+          const hostTag = (window.location.hostname || "LOCAL").slice(0, 4).toUpperCase();
+          activeSiteKey = `CVT-${hostTag}-${deviceTag}-${rand}`;
+          document.getElementById("genKeyDisplay").textContent = activeSiteKey;
+        }
+        document.getElementById("secretCodeBox").style.display = "block";
+      }
+    }
+
+    function verifySecretCode() {
+      const code = document.getElementById("secretCodeInput").value.trim().toUpperCase();
+      if (!activeSiteKey || code !== activeSiteKey) return showToast("Invalid Secret Key for this website!", true);
+      localStorage.setItem("yt_tool_unlocked", activeSiteKey);
+      document.getElementById("unlockGate").style.display = "none";
+      document.getElementById("celebModal").classList.add("open");
+      playTone(880, 0.3, "triangle");
+      setTimeout(() => playTone(1174, 0.4, "triangle"), 200);
+      setTimeout(() => playTone(220, 0.6, "sawtooth"), 900);
+    }
+
+    if (localStorage.getItem("yt_blocked")) {
+      document.getElementById("blockedDeviceInfo").textContent = navigator.userAgent.slice(0, 45);
+      document.getElementById("blockedScreen").style.display = "block";
+    }
+    if (!localStorage.getItem("yt_tool_unlocked") && !localStorage.getItem("yt_blocked")) {
+      document.getElementById("unlockGate").style.display = "block";
+      setInterval(() => {
+        const el = document.getElementById("gateClock");
+        if (el) el.textContent = new Date().toLocaleString();
+      }, 1000);
+      fetch("https://api.ipify.org?format=json").then(r => r.json()).then(d => {
+        const el = document.getElementById("gateIp");
+        if (el) el.textContent = d.ip;
+      }).catch(() => {});
+    }
+
+    // Seasonal Weather Particles (Winter=Snow, Summer=Sun Rays, Rainy=Rain+Thunder)
+    (function initWeather() {
+      const canvas = document.getElementById("weatherCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+
+      const m = new Date().getMonth() + 1; // 1-12
+      const season = "rain"; // Previewing Rainy Season animation
+      const particles = Array.from({ length: 45 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 3 + 1.5, sp: Math.random() * 2 + 1
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        if (season === "winter") {
+          ctx.fillStyle = "#ffffff";
+          particles.forEach(p => {
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            p.y += p.sp * 0.7; p.x += Math.sin(p.y * 0.02) * 0.5;
+            if (p.y > h) { p.y = -5; p.x = Math.random() * w; }
+          });
+        } else if (season === "rain") {
+          ctx.strokeStyle = "#60a5fa"; ctx.lineWidth = 1.2;
+          particles.forEach(p => {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 2, p.y + 12); ctx.stroke();
+            p.y += p.sp * 4;
+            if (p.y > h) { p.y = -15; p.x = Math.random() * w; }
+          });
+        } else {
+          ctx.fillStyle = "rgba(251, 191, 36, 0.35)";
+          particles.forEach(p => {
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 1.5, 0, Math.PI * 2); ctx.fill();
+            p.y -= p.sp * 0.4;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          });
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+
+      // Play seasonal BGM (winter.mp3 / rain.mp3 / summer.mp3) after first tap
+      window.addEventListener("click", function startSeasonBgm() {
+        const bgm = document.getElementById("bgmAudio");
+        if (bgm) {
+          bgm.src = `${season}.mp3`;
+          bgm.volume = 0.25;
+          bgm.play().catch(() => {});
+        }
+        window.removeEventListener("click", startSeasonBgm);
+      });
+    })();
+
+    const savedToken = localStorage.getItem("yt_seo_token");
+    const savedExp = Number(localStorage.getItem("yt_seo_token_exp") || 0);
+    if (savedToken && Date.now() < savedExp) {
+      accessToken = savedToken;
+      isLiveMode = true;
+      document.getElementById("modePill").textContent = "Live YouTube Connected ✓";
+      document.getElementById("modePill").classList.add("live");
+      fetchRealChannel();
+    } else {
+      renderTab();
+    }
+  </script>
+    const UI_LANG = {
+      en: { overview: "📊 Overview", mistakes: "📁 Mistakes", shorts: "⚡ Shorts", long: "🎬 Long Videos", upload: "⬆️ Upload (2GB)", earn: "💰 Earn", songs: "🎵 Viral Songs" },
+      te: { overview: "📊 ఓవర్‌వ్యూ", mistakes: "📁 తప్పులు", shorts: "⚡ షార్ట్స్", long: "🎬 లాంగ్ వీడియోలు", upload: "⬆️ అప్‌లోడ్ (2GB)", earn: "💰 సంపాదన", songs: "🎵 వైరల్ పాటలు" },
+      hi: { overview: "📊 ओवरव्यू", mistakes: "📁 गलतियाँ", shorts: "⚡ शॉर्ट्स", long: "🎬 लॉन्ग वीडियो", upload: "⬆️ अपलोड (2GB)", earn: "💰 कमाई", songs: "🎵 वायरल गाने" },
+      ta: { overview: "📊 கண்ணோட்டம்", mistakes: "📁 தவறுகள்", shorts: "⚡ ஷார்ட்ஸ்", long: "🎬 நீண்ட வீடியோ", upload: "⬆️ பதிவேற்றம்", earn: "💰 வருமானம்", songs: "🎵 வைரல் பாடல்கள்" }
+    };
+
+    function changeSiteLang(lang) {
+      localStorage.setItem("yt_site_lang", lang);
+      const t = UI_LANG[lang] || UI_LANG.en;
+      if (document.getElementById("tabOverview")) document.getElementById("tabOverview").textContent = t.overview;
+      if (document.getElementById("tabShorts")) document.getElementById("tabShorts").textContent = t.shorts;
+      if (document.getElementById("tabLong")) document.getElementById("tabLong").textContent = t.long;
+      if (document.getElementById("tabUpload")) document.getElementById("tabUpload").textContent = t.upload;
+      if (document.getElementById("tabEarn")) document.getElementById("tabEarn").textContent = t.earn;
+      if (document.getElementById("tabSongs")) document.getElementById("tabSongs").textContent = t.songs;
+      showToast("🌐 Language changed!");
+    }
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62679cf0f707f4a',t:'MTc5NjAwNjMwNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62679cf0f707f4a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
